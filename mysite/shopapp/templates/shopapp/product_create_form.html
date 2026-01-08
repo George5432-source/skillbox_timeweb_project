@@ -1,0 +1,30 @@
+{% extends 'shopapp/base.html' %}
+
+{% block title %}
+    Create Producdt
+{% endblock %}
+
+{% block body %}
+    <h1>Create Product</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Create</button>
+    </form>
+
+    {% if object %}
+        <div>
+            <a href="{% url 'shopapp:products_detail' pk=object.pk %}">
+                Back to product #{{ object.pk }}
+            </a>
+        </div>
+    {% else %}
+        <div>
+            <a href="{% url 'shopapp:products_list' %}">
+                Back to products list
+            </a>
+        </div>
+    {% endif %}
+
+{% endblock %}

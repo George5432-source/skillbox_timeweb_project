@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+  <nav>
+    {% if user.is_authenticated %}
+      <p>Welcome, {{ user.username }}!</p>
+      <form method="post" action="{% url 'auth:logout' %}">
+          {% csrf_token %}
+          <button type="submit">Log out</button>
+      </form>
+    {% else %}
+      <a href="{% url 'auth:login' %}">Login</a>
+    {% endif %}
+  </nav>
+
+
+{% block body %}
+
+{% endblock %}
+
+</body>
+</html>

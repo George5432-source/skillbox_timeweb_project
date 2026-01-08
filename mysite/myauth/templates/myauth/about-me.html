@@ -1,0 +1,43 @@
+{% extends "myauth/base.html" %}
+
+{% block title %}
+    About Me
+{% endblock %}
+
+{% block body %}
+    <h1>User Info</h1>
+
+    {% if user.is_authenticated %}
+        <h2>Details</h2>
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>First name:</strong> {{ user.first_name }}</p>
+        <p><strong>Last name:</strong> {{ user.last_name }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Bio:</strong> {{ user.profile.bio }}</p>
+        {% if perms.shopapp.add_product %}
+            <a href="{% url 'shopapp:product_create' %}">Create Product</a>
+        {% endif %}
+        <div>
+          {% if user.profile.avatar %}
+
+              <img
+                src="{{ user.profile.avatar.url }}"
+              >
+
+          {% else %}
+            <p>No images uploaded yet.</p>
+          {% endif %}
+        </div>
+
+        <h1>Update Product</h1>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Update</button>
+        </form>
+
+    {% else %}
+        <h2>User is anonymous</h2>
+    {% endif %}
+{% endblock %}
